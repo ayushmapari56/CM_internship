@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maharashtra Internship Portal — Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B3D91;
+      --navy-deep: #052058;
+      --blue-accent: #1E6FE0;
+      --saffron: #1E6FE0;
+      --green: #0E7A3E;
+      --cream: #FFFFFF;
+      --gold: #0B3D91;
+      --ink: #1B1B1B;
+      --paper: #FFFFFF;
+      --line: #D7E3F7;
+      --font-display: Arial, "Noto Serif Devanagari", sans-serif;
+      --font-devanagari: Arial, "Noto Sans Devanagari", sans-serif;
+      --font-body: Arial, "Noto Sans Devanagari", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+    }
+
+    [lang-target] {
+      font-family: var(--font-body);
+    }
+
+    body.lang-hi [lang-target],
+    body.lang-mr [lang-target] {
+      font-family: var(--font-devanagari);
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: var(--font-display);
+    }
+
+    body.lang-hi h1,
+    body.lang-hi h2,
+    body.lang-hi h3,
+    body.lang-hi .display,
+    body.lang-mr h1,
+    body.lang-mr h2,
+    body.lang-mr h3,
+    body.lang-mr .display {
+      font-family: var(--font-devanagari);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* prototype badge */
+    .proto-badge {
+      background: var(--navy-deep);
+      color: #fff;
+      text-align: center;
+      font-size: 12.5px;
+      letter-spacing: .04em;
+      padding: 7px 12px;
+      font-weight: 500;
+    }
+
+    .proto-badge b {
+      color: var(--saffron);
+    }
+
+    /* top utility bar */
+    .topbar {
+      background: var(--navy-deep);
+      color: #EDEFF5;
+      font-size: 13px;
+    }
+
+    .topbar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 36px;
+    }
+
+    .topbar-left {
+      display: flex;
+      gap: 18px;
+      opacity: .9;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 2px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 20px;
+      padding: 3px;
+    }
+
+    .lang-switch button {
+      background: transparent;
+      border: none;
+      color: #D9DEEC;
+      font-size: 12.5px;
+      padding: 4px 12px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: .2s;
+    }
+
+    .lang-switch button.active {
+      background: var(--saffron);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* header */
+    header.site-header {
+      background: linear-gradient(180deg, #fff, #FFFFFF 90%);
+      border-bottom: 3px solid var(--navy);
+      position: relative;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 28px;
+    }
+
+    .chakra-mark {
+      width: 80px;
+      height: 80px;
+      flex: none;
+    }
+
+    .header-titles {
+      flex: 1;
+    }
+
+    .header-titles .en-title {
+      font-size: 12px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .header-titles h1 {
+      margin: 2px 0 0;
+      font-size: 22px;
+      color: var(--navy-deep);
+    }
+
+    .header-titles .sub {
+      font-size: 12.5px;
+      color: #556077;
+      margin-top: 2px;
+    }
+
+    .portal-tag {
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    nav.mainnav {
+      background: var(--navy);
+    }
+
+    nav.mainnav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0 28px;
+      max-width: 1180px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    nav.mainnav a {
+      display: block;
+      padding: 13px 16px;
+      color: #E7ECFA;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: .02em;
+      border-bottom: 3px solid transparent;
+      transition: .2s;
+    }
+
+    nav.mainnav a:hover {
+      border-bottom-color: var(--saffron);
+      background: rgba(255, 255, 255, .05);
+    }
+
+    /* hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(1100px 500px at 85% -10%, rgba(30, 111, 224, .18), transparent 60%),
+        linear-gradient(180deg, #0B2F6B 0%, #0E3A82 100%);
+      color: #fff;
+      padding: 74px 0 90px;
+    }
+
+    .hero .wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr;
+      gap: 30px;
+      align-items: center;
+      max-width: 1440px;
+    }
+
+    .hero-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 880px;
+      height: auto;
+      object-fit: contain;
+      transform: scale(1.06);
+      filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.35));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #FFCE8A;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--saffron);
+      display: inline-block;
+    }
+
+    .hero h2 {
+      font-size: 44px;
+      line-height: 1.12;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+
+    .hero p.lead {
+      font-size: 16.5px;
+      color: #D6E0F5;
+      max-width: 52ch;
+      margin: 0 0 30px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--saffron);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #155BC0;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, .5);
+      color: #fff;
+    }
+
+    .btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    /* section shell */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .section-head .eyebrow {
+      color: var(--gold);
+    }
+
+    .section-head .eyebrow::before {
+      background: var(--green);
+    }
+
+    .section-head h3 {
+      font-size: 30px;
+      margin: 0 0 10px;
+      color: var(--navy-deep);
+    }
+
+    .section-head p {
+      color: #5c5648;
+      font-size: 15px;
+    }
+
+    .chakra-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px 0;
+    }
+
+    .chakra-divider .line {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .chakra-divider svg {
+      width: 22px;
+      height: 22px;
+      opacity: .55;
+    }
+
+    /* leadership */
+    .leaders {
+      background: var(--paper);
+    }
+
+    .leader-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .leader-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+      transition: .25s;
+      padding: 28px 20px 24px;
+    }
+
+    .leader-card:hover {
+      box-shadow: 0 14px 34px rgba(11, 47, 107, .12);
+      transform: translateY(-3px);
+    }
+
+    .leader-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border: 3px solid var(--line);
+      background: linear-gradient(135deg, #0B3D91, #1E6FE0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .leader-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .leader-avatar .initials {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .leader-body {
+      padding: 0;
+    }
+
+    .leader-body .name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .leader-body .role {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 3px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    .leader-body .msg {
+      font-size: 13px;
+      color: #556077;
+      margin-top: 10px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* dashboard navigation cards */
+    .dash-nav {
+      background: linear-gradient(180deg, #F0F4FF 0%, #FFFFFF 100%);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .dash-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 28px 22px;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      transition: all .3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dash-card:hover {
+      border-color: var(--blue-accent);
+      box-shadow: 0 12px 32px rgba(11, 61, 145, .12);
+      transform: translateY(-4px);
+    }
+
+    .dash-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dash-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .dash-icon.icon-overview {
+      background: var(--navy);
+    }
+
+    .dash-icon.icon-match {
+      background: var(--navy);
+    }
+
+    .dash-icon.icon-allocate {
+      background: var(--navy);
+    }
+
+    .dash-icon.icon-gaps {
+      background: var(--navy);
+    }
+
+    .dash-card-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .dash-card-desc {
+      font-size: 12.5px;
+      color: #556077;
+      line-height: 1.5;
+    }
+
+    .dash-card-arrow {
+      margin-top: auto;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all .3s ease;
+    }
+
+    .dash-card:hover .dash-card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media(max-width:880px) {
+      .dash-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* internships */
+    .internships {
+      background: var(--cream);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .job-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: .2s;
+    }
+
+    .job-card:hover {
+      border-color: var(--saffron);
+      box-shadow: 0 10px 26px rgba(11, 47, 107, .08);
+    }
+
+    .job-dept {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .job-card h4 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--navy-deep);
+      font-family: var(--font-display);
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: #556077;
+    }
+
+    .job-meta span {
+      background: #EAF1FD;
+      padding: 4px 9px;
+      border-radius: 20px;
+    }
+
+    .job-card .apply-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      border-top: 1px dashed var(--line);
+      padding-top: 14px;
+    }
+
+    .stipend {
+      font-weight: 700;
+      color: var(--navy-deep);
+      font-size: 14px;
+    }
+
+    .apply-btn {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 3px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .apply-btn:hover {
+      background: var(--navy-deep);
+    }
+
+    /* steps */
+    .steps {
+      background: var(--paper);
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      position: relative;
+      padding: 24px 18px;
+      border-radius: 6px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .step .num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--saffron);
+      -webkit-text-stroke: 1px var(--navy-deep);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .step h5 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--navy-deep);
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 13px;
+      color: #556077;
+    }
+
+    /* cta band */
+    .cta-band {
+      background: linear-gradient(90deg, var(--green), #0A6B37);
+      color: #fff;
+      text-align: center;
+    }
+
+    .cta-band h3 {
+      font-size: 26px;
+      margin: 0 0 12px;
+    }
+
+    .cta-band p {
+      margin: 0 0 24px;
+      color: #DFF3E7;
+      font-size: 15px;
+    }
+
+    footer {
+      background: var(--navy-deep);
+      color: #C7D0E6;
+      padding: 44px 0 24px;
+      font-size: 13px;
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+
+    .foot-grid h6 {
+      color: #fff;
+      font-size: 13px;
+      margin: 0 0 12px;
+      letter-spacing: .03em;
+    }
+
+    .foot-grid ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .foot-grid a:hover {
+      color: var(--saffron);
+    }
+
+    .foot-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #8C97B8;
+      font-size: 12px;
+    }
+
+    .foot-disclaimer {
+      background: rgba(30, 111, 224, .08);
+      border: 1px solid rgba(30, 111, 224, .3);
+      color: #BFDBFF;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media(max-width:880px) {
+      .hero .wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .leader-grid,
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .foot-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+      }
+
+      nav.mainnav ul {
+        overflow-x: auto;
+      }
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--saffron);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-chakra-bg {
+        animation: none;
+      }
+    }
+    /* what we do section */
+    .what-we-do {
+      background: linear-gradient(180deg, #F6F9FF 0%, #FFFFFF 100%);
+      padding: 80px 0;
+    }
+
+    .wwd-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-bottom: 70px;
+    }
+
+    .wwd-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .wwd-row.reverse {
+      direction: rtl;
+    }
+
+    .wwd-row.reverse > * {
+      direction: ltr;
+    }
+
+    .wwd-img-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .wwd-img-box img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .wwd-img-placeholder {
+      text-align: center;
+      color: rgba(255,255,255,.7);
+    }
+
+    .wwd-img-placeholder svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 10px;
+      opacity: .6;
+    }
+
+    .wwd-img-placeholder span {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .wwd-content {
+      padding: 10px 0;
+    }
+
+    .wwd-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .wwd-step-num.step-1 { background: var(--navy); }
+    .wwd-step-num.step-2 { background: var(--navy); }
+    .wwd-step-num.step-3 { background: var(--navy); }
+    .wwd-step-num.step-4 { background: var(--navy); }
+
+    .wwd-content h4 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+
+    .wwd-content p {
+      font-size: 15px;
+      color: #556077;
+      line-height: 1.7;
+      margin: 0 0 20px;
+    }
+
+    .wwd-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .wwd-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: .02em;
+    }
+
+    .wwd-tag.blue { background: #F0F3F8; color: var(--navy-deep); }
+    .wwd-tag.green { background: #F0F3F8; color: var(--navy-deep); }
+    .wwd-tag.purple { background: #F0F3F8; color: var(--navy-deep); }
+    .wwd-tag.orange { background: #F0F3F8; color: var(--navy-deep); }
+
+    /* scroll animations */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateX(-80px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-reveal.from-right {
+      transform: translateX(80px);
+    }
+
+    .scroll-reveal.delay-1 { transition-delay: 0.3s; }
+    .scroll-reveal.delay-2 { transition-delay: 0.6s; }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .scroll-reveal-up {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scroll-reveal-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width:880px) {
+      .wwd-row,
+      .wwd-row.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr;
+        gap: 30px;
+      }
+
+      .wwd-content h4 {
+        font-size: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-reveal,
+      .scroll-reveal-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="lang-en">
+
+  <div class="proto-badge">🛠 <b>Hackathon Prototype</b> — <span data-i18n="badge">demo concept only, not an official
+      Government of Maharashtra website. Emblem shown here is a stylised, non-official mark; leadership photos are
+      placeholders.</span></div>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-left">
+        <span data-i18n="topbar1">Government of Maharashtra</span>
+        <span data-i18n="topbar2">Skill Development, Employment &amp; Entrepreneurship Dept.</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button data-lang="mr">मराठी</button>
+        <button data-lang="hi">हिंदी</button>
+        <button data-lang="en" class="active">English</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <img class="chakra-mark" src="photos/logo.png" alt="Maharashtra Logo" style="object-fit:contain;">
+      <div class="header-titles">
+        <div class="en-title" data-i18n="hdr-eyebrow">Government of Maharashtra</div>
+        <h1 data-i18n="hdr-title">Maharashtra State Internship Portal</h1>
+        <div class="sub" data-i18n="hdr-sub">Connecting students with departments, PSUs &amp; state initiatives</div>
+      </div>
+      <div class="portal-tag" data-i18n="hdr-tag">प्रोटोटाइप · Prototype</div>
+    </div>
+  </header>
+
+  <nav class="mainnav">
+    <ul>
+      <li><a href="#home" data-i18n="nav1">Home</a></li>
+      <li><a href="#leaders" data-i18n="nav2">Leadership</a></li>
+      <li><a href="#internships" data-i18n="nav3">Internships</a></li>
+      <li><a href="#steps" data-i18n="nav4">How to Apply</a></li>
+      <li><a href="#contact" data-i18n="nav5">Contact</a></li>
+      <li style="margin-left: auto;"><a href="overview.html" style="background:#1E6FE0;color:#fff;border-radius:6px;padding:9px 18px;font-weight:700;margin-top:4px;">Talent Intelligence Portal ↗</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-i18n="hero-eyebrow">आपले भविष्य, आपली संधी</div>
+        <h2 data-i18n="hero-title">Build your career inside the Government of Maharashtra</h2>
+        <p class="lead" data-i18n="hero-lead">Apply for verified internships across state departments, public sector
+          units and flagship missions — track your application, get a certificate, and build real public-service
+          experience.</p>
+        <div class="hero-ctas">
+          <a href="#internships" class="btn btn-primary" data-i18n="hero-cta1">Browse Internships</a>
+          <button class="btn btn-ghost" id="heroRegisterBtn" data-i18n="hero-cta2">Apply for Internship</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="photos/hero.png" alt="Maharashtra Internship Portal">
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="whatwedo" class="what-we-do">
+    <div class="section-head scroll-reveal-up">
+      <div class="eyebrow">What We Do</div>
+      <h3>AI-Powered Talent Intelligence for Viksit Nagpur</h3>
+      <p>We don't just recommend internships — we use AI and optimization to align students, skills, and industry needs for a future-ready Nagpur.</p>
+    </div>
+    <div class="wrap">
+
+      <!-- Row 1: AI Matching -->
+      <div class="wwd-row">
+        <div class="wwd-img-box scroll-reveal">
+          <img src="photos/wwd1.png" alt="AI Skill Matching">
+        </div>
+        <div class="wwd-content scroll-reveal from-right">
+          <div class="wwd-step-num step-1">01</div>
+          <h4>AI Skill Matching</h4>
+          <p>Our AI analyzes each student's skills, education, experience, and preferences — then compares them against every available opportunity to calculate a precise compatibility score.</p>
+          <div class="wwd-tags">
+            <span class="wwd-tag blue">Skill Analysis</span>
+            <span class="wwd-tag blue">Semantic Matching</span>
+            <span class="wwd-tag blue">Compatibility Score</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Global Optimization (reversed) -->
+      <div class="wwd-row reverse">
+        <div class="wwd-img-box scroll-reveal from-right">
+          <img src="photos/wwd2.png" alt="Global Optimization Engine">
+        </div>
+        <div class="wwd-content scroll-reveal">
+          <div class="wwd-step-num step-2">02</div>
+          <h4>Global Optimization Engine</h4>
+          <p>Instead of just finding the best match for one student, our engine optimizes allocation across the entire pool — ensuring the best outcome for everyone, not just individuals.</p>
+          <div class="wwd-tags">
+            <span class="wwd-tag green">Constrained Optimization</span>
+            <span class="wwd-tag green">Fair Allocation</span>
+            <span class="wwd-tag green">Maximum Utilization</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Explainability -->
+      <div class="wwd-row">
+        <div class="wwd-img-box scroll-reveal">
+          <img src="photos/wwd3.png" alt="Transparent Explainability">
+        </div>
+        <div class="wwd-content scroll-reveal from-right">
+          <div class="wwd-step-num step-3">03</div>
+          <h4>Transparent Explainability</h4>
+          <p>No black boxes. Every allocation comes with a clear, human-readable explanation — students know exactly why they were matched and what skills made the difference.</p>
+          <div class="wwd-tags">
+            <span class="wwd-tag purple">Human-Readable</span>
+            <span class="wwd-tag purple">Skill Breakdown</span>
+            <span class="wwd-tag purple">Actionable Feedback</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Skill Gap Intelligence (reversed) -->
+      <div class="wwd-row reverse">
+        <div class="wwd-img-box scroll-reveal from-right">
+          <img src="photos/wwd4.png" alt="Skill Gap Intelligence">
+        </div>
+        <div class="wwd-content scroll-reveal">
+          <div class="wwd-step-num step-4">04</div>
+          <h4>Skill Gap Intelligence</h4>
+          <p>We identify what skills Nagpur's industries demand vs what the talent pool offers — enabling targeted upskilling, training recommendations, and future workforce planning.</p>
+          <div class="wwd-tags">
+            <span class="wwd-tag orange">Demand vs Supply</span>
+            <span class="wwd-tag orange">Training Reco</span>
+            <span class="wwd-tag orange">Future Planning</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="leaders" class="leaders">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="lead-eyebrow">Leadership</div>
+      <h3 data-i18n="lead-title">Guided by the State Leadership</h3>
+      <p data-i18n="lead-sub">This initiative is championed under the Government of Maharashtra to build a skilled,
+        future-ready workforce.</p>
+    </div>
+    <div class="wrap">
+      <div class="leader-grid">
+        <div class="leader-card">
+          <div class="leader-avatar">
+            <img src="photos/cm.jpg" alt="Devendra Fadnavis"
+              onerror="this.style.display='none'; this.parentElement.querySelector('.initials').style.display='block';">
+            <span class="initials" style="display:none;">DF</span>
+          </div>
+          <div class="leader-body">
+            <div class="name">Devendra Fadnavis</div>
+            <div class="role" data-i18n="role-cm">Chief Minister of Maharashtra</div>
+            <div class="msg" data-i18n="quote-cm">“Every internship is a step toward a self-reliant, skilled
+              Maharashtra.”</div>
+          </div>
+        </div>
+        <div class="leader-card">
+          <div class="leader-avatar">
+            <img src="photos/dcm1.jpg" alt="Eknath Shinde"
+              onerror="this.style.display='none'; this.parentElement.querySelector('.initials').style.display='block';">
+            <span class="initials" style="display:none;">ES</span>
+          </div>
+          <div class="leader-body">
+            <div class="name">Eknath Shinde</div>
+            <div class="role" data-i18n="role-dcm">Deputy Chief Minister</div>
+            <div class="msg" data-i18n="quote-dcm1">“We are opening the doors of governance to our youth.”</div>
+          </div>
+        </div>
+        <div class="leader-card">
+          <div class="leader-avatar">
+            <img src="photos/dcm2.jpg" alt="Sunetra Pawar"
+              onerror="this.style.display='none'; this.parentElement.querySelector('.initials').style.display='block';">
+            <span class="initials" style="display:none;">SP</span>
+          </div>
+          <div class="leader-body">
+            <div class="name">Sunetra Pawar</div>
+            <div class="role" data-i18n="role-dcm">Deputy Chief Minister</div>
+            <div class="msg" data-i18n="quote-dcm2">“Empowering students today builds the Maharashtra of tomorrow.”</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="chakra-divider">
+    <div class="line"></div>
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#0B2F6B" stroke-width="4" />
+      <g stroke="#0B2F6B" stroke-width="3">
+        <line x1="50" y1="4" x2="50" y2="96" />
+        <line x1="4" y1="50" x2="96" y2="50" />
+        <line x1="16.6" y1="16.6" x2="83.4" y2="83.4" />
+        <line x1="83.4" y1="16.6" x2="16.6" y2="83.4" />
+      </g>
+    </svg>
+    <div class="line"></div>
+  </div>
+
+  <section id="internships" class="internships">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="int-eyebrow">Opportunities</div>
+      <h3 data-i18n="int-title">Open Internships</h3>
+      <p data-i18n="int-sub">Curated positions across state departments — apply directly, no middlemen, no fees.</p>
+    </div>
+    <div class="wrap">
+      <div class="card-grid">
+        <div class="job-card">
+          <div class="job-dept" data-i18n="job1-dept">IT &amp; Digital Governance Dept.</div>
+          <h4 data-i18n="job1-title">GovTech Product Intern</h4>
+          <div class="job-meta"><span data-i18n="job1-loc">Mumbai / Nagpur</span><span data-i18n="job1-dur">3 months</span><span
+              data-i18n="job1-mode">Hybrid</span></div>
+          <div class="apply-row"><span class="stipend">₹18,000<span
+                style="font-weight:400;font-size:11px;color:#7C8AA8;">/mo</span></span><button class="apply-btn" onclick="openApplyModal('GovTech Product Intern', 'IT/AI')"
+              data-i18n="apply">Apply</button></div>
+        </div>
+        <div class="job-card">
+          <div class="job-dept" data-i18n="job2-dept">Rural Development Dept.</div>
+          <h4 data-i18n="job2-title">Panchayat Data Fellow</h4>
+          <div class="job-meta"><span data-i18n="job2-loc">Nagpur Division</span><span data-i18n="job2-dur">6
+              months</span><span data-i18n="job2-mode">On-site</span></div>
+          <div class="apply-row"><span class="stipend">₹15,000<span
+                style="font-weight:400;font-size:11px;color:#7C8AA8;">/mo</span></span><button class="apply-btn" onclick="openApplyModal('Panchayat Data Fellow', 'IT/AI')"
+              data-i18n="apply">Apply</button></div>
+        </div>
+        <div class="job-card">
+          <div class="job-dept" data-i18n="job3-dept">Skill Development &amp; Industry 4.0</div>
+          <h4 data-i18n="job3-title">Vocational Training &amp; Automation Associate</h4>
+          <div class="job-meta"><span data-i18n="job3-loc">Nagpur</span><span data-i18n="job3-dur">4 months</span><span
+              data-i18n="job3-mode">On-site</span></div>
+          <div class="apply-row"><span class="stipend">₹16,000<span
+                style="font-weight:400;font-size:11px;color:#7C8AA8;">/mo</span></span><button class="apply-btn" onclick="openApplyModal('Vocational Training Associate', 'Manufacturing')"
+              data-i18n="apply">Apply</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" class="steps">
+    <div class="section-head">
+      <div class="eyebrow" data-i18n="steps-eyebrow">Process</div>
+      <h3 data-i18n="steps-title">How to Apply</h3>
+      <p data-i18n="steps-sub">Four steps from registration to your first day.</p>
+    </div>
+    <div class="wrap">
+      <div class="step-grid">
+        <div class="step"><span class="num">01</span>
+          <h5 data-i18n="step1-t">Register</h5>
+          <p data-i18n="step1-d">Create your student profile with academic and identity details.</p>
+        </div>
+        <div class="step"><span class="num">02</span>
+          <h5 data-i18n="step2-t">Browse &amp; Shortlist</h5>
+          <p data-i18n="step2-d">Filter internships by department, district and duration.</p>
+        </div>
+        <div class="step"><span class="num">03</span>
+          <h5 data-i18n="step3-t">Apply</h5>
+          <p data-i18n="step3-d">Submit your application and track status in your dashboard.</p>
+        </div>
+        <div class="step"><span class="num">04</span>
+          <h5 data-i18n="step4-t">Onboard</h5>
+          <p data-i18n="step4-d">Get selected, sign your offer letter, and start your internship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h3 data-i18n="cta-title">Ready to intern with the Government of Maharashtra?</h3>
+      <p data-i18n="cta-sub">Registration takes less than five minutes.</p>
+      <button class="btn btn-primary" onclick="openApplyModal()" data-i18n="cta-btn">Start Your Application</button>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-disclaimer" data-i18n="foot-disclaimer">This is an unofficial hackathon prototype built for
+        demonstration purposes. It is not affiliated with, endorsed by, or published by the Government of Maharashtra.
+      </div>
+      <div class="foot-grid">
+        <div>
+          <h6 data-i18n="foot-h1">Maharashtra Internship Portal</h6>
+          <p style="max-width:32ch;color:#93A0C4;" data-i18n="foot-p1">A single window for students to discover and
+            apply to internships across Government of Maharashtra departments.</p>
+        </div>
+        <div>
+          <h6 data-i18n="foot-h2">Explore</h6>
+          <ul>
+            <li><a href="#internships" data-i18n="nav3">Internships</a></li>
+            <li><a href="#leaders" data-i18n="nav2">Leadership</a></li>
+            <li><a href="#steps" data-i18n="nav4">How to Apply</a></li>
+            <li><a href="apply.html">Candidate Portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6>Intelligence Pages</h6>
+          <ul>
+            <li><a href="overview.html">Overview Dashboard</a></li>
+            <li><a href="match.html">Match Explorer</a></li>
+            <li><a href="allocate.html">Allocation Engine</a></li>
+            <li><a href="gaps.html">Skill Gap Analysis</a></li>
+          </ul>
+        </div>
+        <div>
+          <h6 data-i18n="foot-h3">Support</h6>
+          <ul>
+            <li><a href="#home" data-i18n="foot-l1">FAQs</a></li>
+            <li><a href="#home" data-i18n="foot-l2">Eligibility</a></li>
+            <li><a href="#home" data-i18n="foot-l3">Grievance</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div data-i18n="foot-copy">© 2026 Government of Maharashtra — Hackathon Prototype</div>
+        <div style="font-weight:700;letter-spacing:.08em;color:var(--saffron);" data-i18n="foot-satya">SATYAMEVA JAYATE</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE APPLICATION MODAL -->
+  <div class="modal-backdrop" id="applyModal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeApplyModal()">&times;</button>
+      
+      <div id="modalFormContent">
+        <div class="modal-header">
+          <h2>Apply for Internship</h2>
+          <p id="modalSubTitle">Complete your profile & select your skills to get matched by our AI allocation engine.</p>
+        </div>
+
+        <form id="candidateApplicationForm" onsubmit="handleApplicationSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="appFullName" required placeholder="e.g. Ayush Mapari" value="Ayush Mapari">
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="appEmail" required placeholder="name@college.edu.in" value="ayush@vnit.ac.in">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>College / Institute *</label>
+              <input type="text" id="appCollege" required placeholder="e.g. VNIT Nagpur" value="VNIT Nagpur">
+            </div>
+            <div class="form-group">
+              <label>Degree & Branch *</label>
+              <select id="appBranch" required>
+                <option value="B.Tech AI & Data Science">B.Tech AI & Data Science</option>
+                <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+                <option value="B.Tech Mechanical Engg">B.Tech Mechanical Engg</option>
+                <option value="B.Tech ECE / Electronics">B.Tech ECE / Electronics</option>
+                <option value="B.Tech Aerospace / Drone">B.Tech Aerospace / Drone</option>
+                <option value="B.Tech Textile Tech">B.Tech Textile Tech</option>
+                <option value="B.Sc / M.Sc Food Tech">B.Sc / M.Sc Food Tech</option>
+                <option value="MBA / B.Com Logistics">MBA / B.Com Logistics</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Target Sector *</label>
+              <select id="appSector" onchange="renderSectorSkillsInModal()">
+                <option value="IT/AI">IT & Artificial Intelligence</option>
+                <option value="Defence & Aviation">Defence & Aviation (MIHAN)</option>
+                <option value="Manufacturing">Manufacturing & Industry 4.0</option>
+                <option value="EV & Auto">EV & Smart Mobility</option>
+                <option value="Logistics">Logistics & Supply Chain</option>
+                <option value="Textiles">Textiles & Advanced Materials</option>
+                <option value="Agro/Food">Agro & Food Processing</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Project Experience *</label>
+              <select id="appExp">
+                <option value="0">Beginner (0 Projects)</option>
+                <option value="1">Intermediate (1 Project)</option>
+                <option value="2" selected>Proficient (2 Projects)</option>
+                <option value="3">Advanced (3+ Projects / Hackathons)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="skill-picker-container">
+            <div class="skill-picker-title">
+              <span>Select Your Skill Set * (Click to choose)</span>
+              <span style="font-weight:400;font-size:11.5px;color:#667085;" id="selectedSkillsCount">3 selected</span>
+            </div>
+            <div class="skill-tags-pool" id="modalSkillTags">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#1E6FE0,#0B3D91);color:#fff;border:none;font-weight:700;">
+            Submit Application & View Matching Dashboard →
+          </button>
+        </form>
+      </div>
+
+      <!-- SUCCESS VIEW -->
+      <div id="modalSuccessContent" class="application-success hidden">
+        <div class="success-check-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 style="font-size:22px;color:#0B2F6B;margin:0 0 8px;">Application Submitted Successfully!</h2>
+        <p style="color:#556077;font-size:14px;max-width:480px;margin:0 auto 20px;">
+          Your profile and selected skill set have been registered into the Nagpur Talent Intelligence Engine. You can now explore your live matches and allocation status.
+        </p>
+
+        <div style="background:#F2F6FC;border:1px solid #D7E3F7;border-radius:12px;padding:14px;margin-bottom:20px;text-align:left;">
+          <div style="font-size:12px;font-weight:700;color:#1E6FE0;margin-bottom:4px;" id="successApplicantName">AYUSH MAPARI</div>
+          <div style="font-size:13px;color:#1B1B1B;margin-bottom:4px;" id="successApplicantMeta">B.Tech AI &middot; IT/AI Sector &middot; Nagpur</div>
+          <div style="font-size:12px;color:#556077;" id="successApplicantSkills">Skills: Python, Machine Learning, SQL</div>
+        </div>
+
+        <div class="portal-redirect-grid">
+          <a href="match.html" class="portal-card-btn">
+            <div class="t">🎯 Match Explorer</div>
+            <div class="d">View top internship matches with compatibility score breakdown.</div>
+          </a>
+          <a href="overview.html" class="portal-card-btn">
+            <div class="t">📊 Overview Dashboard</div>
+            <div class="d">Explore citywide metrics, allocation health & stats.</div>
+          </a>
+          <a href="allocate.html" class="portal-card-btn">
+            <div class="t">⚙️ Allocation Engine</div>
+            <div class="d">Check seat allocation and AI-optimization uplift.</div>
+          </a>
+          <a href="gaps.html" class="portal-card-btn">
+            <div class="t">📈 Skill Gap Analysis</div>
+            <div class="d">Review industry skill demand vs talent supply in Nagpur.</div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    let selectedSkills = ["Python", "Machine Learning", "SQL", "React"];
+
+    function openApplyModal(roleName, sector) {
+      // The legacy inline popup was removed because it was not styled by the
+      // public portal. Use the dedicated, fully styled candidate portal.
+      const query = new URLSearchParams();
+      if (roleName) query.set("role", roleName);
+      if (sector) query.set("sector", sector);
+      window.location.href = "apply.html" + (query.size ? "?" + query.toString() : "");
+    }
+
+    function closeApplyModal() {
+      document.getElementById("applyModal").classList.remove("show");
+    }
+
+    function renderSectorSkillsInModal() {
+      const sector = document.getElementById("appSector").value;
+      const skills = (typeof SECTOR_SKILLS !== 'undefined' && SECTOR_SKILLS[sector]) 
+        ? SECTOR_SKILLS[sector] 
+        : ["Python", "Machine Learning", "SQL", "React", "Cloud (AWS/GCP)", "Data Analytics"];
+      
+      const pool = document.getElementById("modalSkillTags");
+      pool.innerHTML = skills.map(sk => {
+        const isSel = selectedSkills.includes(sk);
+        return `<span class="skill-tag-selectable ${isSel ? 'selected' : ''}" onclick="toggleModalSkill('${sk}')">${sk}</span>`;
+      }).join("");
+
+      document.getElementById("selectedSkillsCount").textContent = selectedSkills.length + " selected";
+    }
+
+    function toggleModalSkill(sk) {
+      if (selectedSkills.includes(sk)) {
+        selectedSkills = selectedSkills.filter(s => s !== sk);
+      } else {
+        selectedSkills.push(sk);
+      }
+      renderSectorSkillsInModal();
+    }
+
+    function handleApplicationSubmit(e) {
+      e.preventDefault();
+      if (selectedSkills.length === 0) {
+        alert("Please select at least 1 skill for your profile.");
+        return;
+      }
+      const name = document.getElementById("appFullName").value;
+      const email = document.getElementById("appEmail").value;
+      const college = document.getElementById("appCollege").value;
+      const branch = document.getElementById("appBranch").value;
+      const sector = document.getElementById("appSector").value;
+      const exp = parseInt(document.getElementById("appExp").value, 10);
+
+      const newCandidate = {
+        id: "CUST-" + Date.now().toString().slice(-4),
+        name,
+        email,
+        college,
+        branch,
+        sector,
+        exp,
+        loc: "Nagpur",
+        skills: selectedSkills
+      };
+
+      try {
+        localStorage.setItem("appliedCandidate", JSON.stringify(newCandidate));
+      } catch (err) {
+        console.error(err);
+      }
+
+      document.getElementById("successApplicantName").textContent = name.toUpperCase();
+      document.getElementById("successApplicantMeta").textContent = branch + " · " + sector + " · " + college;
+      document.getElementById("successApplicantSkills").textContent = "Skills: " + selectedSkills.join(", ");
+
+      document.getElementById("modalFormContent").classList.add("hidden");
+      document.getElementById("modalSuccessContent").classList.remove("hidden");
+    }
+
+    const heroBtn = document.getElementById("heroRegisterBtn");
+    if (heroBtn) {
+      heroBtn.addEventListener("click", () => openApplyModal());
+    }
+
+    const translations = {
+      en: {
+        badge: "demo concept only, not an official Government of Maharashtra website. Emblem shown here is a stylised, non-official mark; leadership photos are placeholders.",
+        topbar1: "Government of Maharashtra", topbar2: "Skill Development, Employment & Entrepreneurship Dept.",
+        "hdr-eyebrow": "Government of Maharashtra", "hdr-title": "Maharashtra State Internship Portal",
+        "hdr-sub": "Connecting students with departments, PSUs & state initiatives", "hdr-tag": "Prototype",
+        nav1: "Home", nav2: "Leadership", nav3: "Internships", nav4: "How to Apply", nav5: "Contact",
+        "hero-eyebrow": "Your Future, Your Opportunity",
+        "hero-title": "Build your career inside the Government of Maharashtra",
+        "hero-lead": "Apply for verified internships across state departments, public sector units and flagship missions — track your application, get a certificate, and build real public-service experience.",
+        "hero-cta1": "Browse Internships", "hero-cta2": "Apply for Internship",
+        stat1: "Districts covered", stat2: "Active listings", stat3: "Departments & PSUs", stat4: "Students onboarded",
+        "lead-eyebrow": "Leadership", "lead-title": "Guided by the State Leadership",
+        "lead-sub": "This initiative is championed under the Government of Maharashtra to build a skilled, future-ready workforce.",
+        "role-cm": "Chief Minister of Maharashtra", "role-dcm": "Deputy Chief Minister",
+        "quote-cm": "“Every internship is a step toward a self-reliant, skilled Maharashtra.”",
+        "quote-dcm1": "“We are opening the doors of governance to our youth.”",
+        "quote-dcm2": "“Empowering students today builds the Maharashtra of tomorrow.”",
+        "int-eyebrow": "Opportunities", "int-title": "Open Internships",
+        "int-sub": "Curated positions across state departments — apply directly, no middlemen, no fees.",
+        "job1-dept": "IT & Digital Governance Dept.", "job1-title": "GovTech Product Intern", "job1-loc": "Mumbai / Nagpur", "job1-dur": "3 months", "job1-mode": "Hybrid",
+        "job2-dept": "Rural Development Dept.", "job2-title": "Panchayat Data Fellow", "job2-loc": "Nagpur Division", "job2-dur": "6 months", "job2-mode": "On-site",
+        "job3-dept": "Skill Development & Industry 4.0", "job3-title": "Vocational Training & Automation Associate", "job3-loc": "Nagpur", "job3-dur": "4 months", "job3-mode": "On-site",
+        apply: "Apply",
+        "steps-eyebrow": "Process", "steps-title": "How to Apply", "steps-sub": "Four steps from registration to your first day.",
+        "step1-t": "Register", "step1-d": "Create your student profile with academic and identity details.",
+        "step2-t": "Browse & Shortlist", "step2-d": "Filter internships by department, district and duration.",
+        "step3-t": "Apply", "step3-d": "Submit your application and track status in your dashboard.",
+        "step4-t": "Onboard", "step4-d": "Get selected, sign your offer letter, and start your internship.",
+        "cta-title": "Ready to intern with the Government of Maharashtra?", "cta-sub": "Registration takes less than five minutes.", "cta-btn": "Start Your Application",
+        "foot-disclaimer": "This is an unofficial hackathon prototype built for demonstration purposes. It is not affiliated with, endorsed by, or published by the Government of Maharashtra.",
+        "foot-h1": "Maharashtra Internship Portal", "foot-p1": "A single window for students to discover and apply to internships across Government of Maharashtra departments.",
+        "foot-h2": "Explore", "foot-h3": "Support", "foot-h4": "Contact",
+        "foot-l1": "FAQs", "foot-l2": "Eligibility", "foot-l3": "Grievance",
+        "foot-copy": "© 2026 Government of Maharashtra — Hackathon Prototype", "foot-satya": "Satyameva Jayate"
+      },
+      hi: {
+        badge: "यह केवल एक डेमो अवधारणा है, महाराष्ट्र सरकार की आधिकारिक वेबसाइट नहीं।",
+        topbar1: "महाराष्ट्र शासन", topbar2: "कौशल्य विकास, रोजगार व उद्योजकता विभाग",
+        "hdr-eyebrow": "महाराष्ट्र शासन", "hdr-title": "महाराष्ट्र राज्य इंटर्नशिप पोर्टल",
+        "hdr-sub": "विद्यार्थियों को विभागों, सार्वजनिक उपक्रमों और राज्य योजनाओं से जोड़ना", "hdr-tag": "प्रोटोटाइप",
+        nav1: "मुखपृष्ठ", nav2: "नेतृत्व", nav3: "इंटर्नशिप", nav4: "आवेदन कैसे करें", nav5: "संपर्क",
+        "hero-eyebrow": "आपका भविष्य, आपका अवसर",
+        "hero-title": "महाराष्ट्र शासन के साथ अपना करियर बनाएं",
+        "hero-lead": "राज्य के विभागों में सत्यापित इंटर्नशिप के लिए आवेदन करें।",
+        "hero-cta1": "इंटर्नशिप देखें", "hero-cta2": "इंटर्नशिप हेतु आवेदन करें",
+        apply: "आवेदन करें",
+        "cta-btn": "अपना आवेदन शुरू करें"
+      },
+      mr: {
+        badge: "ही केवळ एक डेमो संकल्पना आहे, महाराष्ट्र शासनाचे अधिकृत संकेतस्थळ नाही.",
+        topbar1: "महाराष्ट्र शासन", topbar2: "कौशल्य विकास, रोजगार व उद्योजकता विभाग",
+        "hdr-eyebrow": "महाराष्ट्र शासन", "hdr-title": "महाराष्ट्र राज्य इंटर्नशिप पोर्टल",
+        "hdr-sub": "विद्यार्थ्यांना विभाग, सार्वजनिक उपक्रम व राज्य उपक्रमांशी जोडणे", "hdr-tag": "प्रोटोटाइप",
+        nav1: "मुख्यपृष्ठ", nav2: "नेतृत्व", nav3: "इंटर्नशिप", nav4: "अर्ज कसा करावा", nav5: "संपर्क",
+        "hero-eyebrow": "तुमचे भविष्य, तुमची संधी",
+        "hero-title": "महाराष्ट्र शासनासोबत तुमचे करिअर घडवा",
+        "quote-cm": "\u201cप्रत्येक इंटर्नशिप स्वयंपूर्ण, कुशल महाराष्ट्राच्या दिशेने एक पाऊल आहे.\u201d",
+        "quote-dcm1": "\u201cआम्ही आमच्या युवकांसाठी शासनाचे दरवाजे उघडत आहोत.\u201d",
+        "quote-dcm2": "\u201cआज विद्यार्थ्यांना सक्षम करणे उद्याचा महाराष्ट्र घडवते.\u201d",
+        "int-eyebrow": "संधी", "int-title": "खुल्या इंटर्नशिप",
+        "int-sub": "राज्य विभागांमधील निवडक पदे — थेट अर्ज करा, मध्यस्थ नाही, शुल्क नाही.",
+        "job1-dept": "माहिती तंत्रज्ञान व डिजिटल प्रशासन विभाग", "job1-title": "गव्हटेक प्रॉडक्ट इंटर्न", "job1-loc": "मुंबई", "job1-dur": "3 महिने", "job1-mode": "हायब्रिड",
+        "job2-dept": "ग्रामविकास विभाग", "job2-title": "पंचायत डेटा फेलो", "job2-loc": "नाशिक विभाग", "job2-dur": "6 महिने", "job2-mode": "प्रत्यक्ष स्थळी",
+        "job3-dept": "कौशल्य विकास विभाग", "job3-title": "व्यावसायिक प्रशिक्षण सहयोगी", "job3-loc": "पुणे", "job3-dur": "4 महिने", "job3-mode": "प्रत्यक्ष स्थळी",
+        apply: "अर्ज करा",
+        "steps-eyebrow": "प्रक्रिया", "steps-title": "अर्ज कसा करावा", "steps-sub": "नोंदणीपासून पहिल्या दिवसापर्यंत चार टप्पे.",
+        "step1-t": "नोंदणी करा", "step1-d": "शैक्षणिक व ओळख तपशीलांसह तुमची विद्यार्थी प्रोफाइल तयार करा।",
+        "step2-t": "शोधा व निवडा", "step2-d": "विभाग, जिल्हा व कालावधीनुसार इंटर्नशिप फिल्टर करा।",
+        "step3-t": "अर्ज करा", "step3-d": "तुमचा अर्ज सादर करा आणि डॅशबोर्डमध्ये स्थिती पाहा।",
+        "step4-t": "सामील व्हा", "step4-d": "निवड झाल्यावर ऑफर लेटरवर स्वाक्षरी करा आणि इंटर्नशिप सुरू करा।",
+        "cta-title": "महाराष्ट्र शासनासोबत इंटर्न होण्यासाठी तयार आहात?", "cta-sub": "नोंदणीसाठी पाच मिनिटांपेक्षा कमी वेळ लागतो.", "cta-btn": "तुमचा अर्ज सुरू करा",
+        "foot-disclaimer": "हा प्रात्यक्षिकासाठी तयार केलेला अनधिकृत हॅकेथॉन प्रोटोटाइप आहे. हा महाराष्ट्र शासनाशी संलग्न, मान्यताप्राप्त किंवा प्रकाशित नाही.",
+        "foot-h1": "महाराष्ट्र इंटर्नशिप पोर्टल", "foot-p1": "महाराष्ट्र शासनाच्या विभागांमधील इंटर्नशिप शोधण्यासाठी व अर्ज करण्यासाठी विद्यार्थ्यांसाठी एकच व्यासपीठ.",
+        "foot-h2": "अन्वेषण करा", "foot-h3": "मदत", "foot-h4": "संपर्क",
+        "foot-l1": "सामान्य प्रश्न", "foot-l2": "पात्रता", "foot-l3": "तक्रार",
+        "foot-copy": "© 2026 महाराष्ट्र शासन — हॅकेथॉन प्रोटोटाइप", "foot-satya": "सत्यमेव जयते"
+      }
+    };
+
+    function applyLang(lang) {
+      document.body.className = "lang-" + lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n");
+        const dict = translations[lang];
+        if (dict && dict[key] !== undefined) { el.textContent = dict[key]; }
+      });
+      document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+    }
+    document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+      btn.addEventListener("click", function () { applyLang(btn.getAttribute("data-lang")); });
+    });
+    applyLang("en");
+    // Scroll reveal animations — staggered, one by one
+    const revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -80px 0px' });
+
+    // Add staggered delays to children inside each wwd-row
+    document.querySelectorAll('.wwd-row').forEach(function(row) {
+      var children = row.querySelectorAll('.scroll-reveal');
+      children.forEach(function(child, i) {
+        child.classList.add('delay-' + (i + 1));
+      });
+    });
+
+    document.querySelectorAll('.scroll-reveal, .scroll-reveal-up').forEach(function(el) {
+      revealObserver.observe(el);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nagpur Talent Intelligence — Manthan4Yuwa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 12 2a7 7 0 0 1 7 7.5C19 14.8 12 21 12 21z" stroke="white" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" fill="white"/></svg>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="overview" title="Overview">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-btn" data-tab="match" title="Match Explorer">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="nav-btn" data-tab="allocate" title="Allocation Engine">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="2"/><path d="M16 14.2a4.6 4.6 0 0 1 5 4.6V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="nav-btn" data-tab="gaps" title="Skill Gaps">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </nav>
+      <button class="nav-btn logout" title="Sign out">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- TOP NAVIGATION BAR -->
+      <div class="page-top-nav">
+        <div class="page-nav-links">
+          <a href="overview.html" class="page-nav-link active">📊 Overview</a>
+          <a href="match.html" class="page-nav-link">🎯 Match Explorer</a>
+          <a href="allocate.html" class="page-nav-link">⚙️ Allocation Engine</a>
+          <a href="gaps.html" class="page-nav-link">📈 Skill Gaps</a>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="apply.html" class="page-nav-link btn-apply-header">+ Apply as Candidate</a>
+          <a href="landing.html" class="page-nav-link btn-back-landing">← Public Portal</a>
+        </div>
+      </div>
+
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">MANTHAN4YUWA &middot; OPEN INNOVATION &middot; VIKSIT NAGPUR</div>
+          <h1>Nagpur Talent Intelligence</h1>
+          <p class="subtitle">AI allocation &amp; citywide skill-gap dashboard</p>
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="dot"></span> <span id="statusText">Loading data&hellip;</span>
+        </div>
+      </header>
+
+      <!-- STAT ROW -->
+      <section class="stat-row" id="statRow"></section>
+
+      <!-- CTA ROW -->
+      <section class="cta-row">
+        <button class="cta cta-primary" data-goto="match">
+          View Match Explorer
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="cta cta-secondary" data-goto="allocate">
+          Run Allocation Engine
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </section>
+
+      <!-- TAB: OVERVIEW -->
+      <section class="tab-panel" id="tab-overview">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Allocation quality</div>
+            <div class="card-sub">AI-optimized vs greedy baseline, same dataset</div>
+            <div class="gauge-row">
+              <svg width="140" height="140" viewBox="0 0 140 140" id="gaugeSvg">
+                <circle cx="70" cy="70" r="54" stroke="#E6E9F0" stroke-width="12" fill="none"/>
+                <circle cx="70" cy="70" r="54" stroke="#2563EB" stroke-width="12" fill="none" stroke-linecap="round"
+                  id="gaugeArc" transform="rotate(-90 70 70)"/>
+                <text x="70" y="66" text-anchor="middle" font-size="24" font-weight="700" fill="#101828" id="gaugePct">0%</text>
+                <text x="70" y="86" text-anchor="middle" font-size="10" fill="#667085">avg match</text>
+              </svg>
+              <div class="gauge-rows" id="gaugeRows"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Top skill gaps</div>
+            <div class="card-sub">Industry demand outpacing available talent</div>
+            <div id="gapBars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MATCH EXPLORER -->
+      <section class="tab-panel hidden" id="tab-match">
+        <div class="card">
+          <div class="card-title">Match Explorer</div>
+          <div class="match-grid">
+            <div>
+              <label class="field-label" for="studentSelect">Student</label>
+              <select id="studentSelect"></select>
+              <div class="chip-row" id="studentSkills"></div>
+              <div class="muted" id="studentMeta"></div>
+            </div>
+            <div id="matchResults"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ALLOCATION ENGINE -->
+      <section class="tab-panel hidden" id="tab-allocate">
+        <div class="card">
+          <div class="card-header-row">
+            <div class="card-title" style="margin-bottom:0">Allocation Engine</div>
+            <div class="segmented" id="modeToggle">
+              <button class="seg-btn active" data-mode="greedy">Greedy</button>
+              <button class="seg-btn" data-mode="optimized">AI-Optimized</button>
+            </div>
+          </div>
+          <div class="mini-stats" id="miniStats"></div>
+          <div class="alloc-list" id="allocList"></div>
+          <div class="warn-box hidden" id="unassignedWarn"></div>
+        </div>
+      </section>
+
+      <!-- TAB: SKILL GAPS -->
+      <section class="tab-panel hidden" id="tab-gaps">
+        <div class="card">
+          <div class="card-title">Citywide Skill Demand vs Supply</div>
+          <div class="chart-wrap">
+            <svg id="chartSvg" width="100%" height="260" viewBox="0 0 760 260" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="gap-grid" id="gapGrid"></div>
+        </div>
+      </section>
+
+      <p class="footnote">Demo dataset is synthetic, modeled on real Nagpur sectors (MIHAN, IT, manufacturing, logistics, EV, textiles, agro). No government or candidate data used. Live deployments should replace <code>data.js</code> and the compute functions in <code>app.js</code> with calls to the backend API — see the comment block at the top of <code>app.js</code>.</p>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="language.js"></script>
+</body>
+</html>

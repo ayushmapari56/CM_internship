@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Match Explorer — Nagpur Talent Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo" title="Nagpur Talent Intelligence">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 12 2a7 7 0 0 1 7 7.5C19 14.8 12 21 12 21z" stroke="white" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" fill="white"/></svg>
+      </div>
+      <nav class="nav">
+        <a href="overview.html" class="nav-btn" title="Overview Dashboard">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="match.html" class="nav-btn active" title="Match Explorer">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+        <a href="allocate.html" class="nav-btn" title="Allocation Engine">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="2"/><path d="M16 14.2a4.6 4.6 0 0 1 5 4.6V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a href="gaps.html" class="nav-btn" title="Skill Gaps">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+      <a href="landing.html" class="nav-btn logout" title="Back to Landing Portal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- TOP NAVIGATION BAR -->
+      <div class="page-top-nav">
+        <div class="page-nav-links">
+          <a href="overview.html" class="page-nav-link">📊 Overview Dashboard</a>
+          <a href="match.html" class="page-nav-link active">🎯 Match Explorer</a>
+          <a href="allocate.html" class="page-nav-link">⚙️ Allocation Engine</a>
+          <a href="gaps.html" class="page-nav-link">📈 Skill Gap Analysis</a>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="apply.html" class="page-nav-link btn-apply-header">+ Apply as Candidate</a>
+          <a href="landing.html" class="page-nav-link btn-back-landing">← Public Portal</a>
+        </div>
+      </div>
+
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">AI COMPATIBILITY &middot; MULTI-CRITERIA SCORING</div>
+          <h1>Match Explorer</h1>
+          <p class="subtitle">Evaluate real-time candidate-opportunity compatibility based on skills, sector alignment, location and experience</p>
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="dot"></span> <span id="statusText">AI Scoring Active</span>
+        </div>
+      </header>
+
+      <!-- SECTOR FILTER BUTTONS -->
+      <div class="sector-filter-bar" id="sectorFilterBar">
+        <span class="sector-filter-label">Filter by Sector:</span>
+        <button class="sector-btn active" data-sector="ALL">All Sectors</button>
+        <button class="sector-btn" data-sector="IT/AI">IT & AI</button>
+        <button class="sector-btn" data-sector="Defence & Aviation">Defence & Aviation</button>
+        <button class="sector-btn" data-sector="Manufacturing">Manufacturing</button>
+        <button class="sector-btn" data-sector="EV & Auto">EV & Auto</button>
+        <button class="sector-btn" data-sector="Logistics">Logistics</button>
+        <button class="sector-btn" data-sector="Textiles">Textiles</button>
+        <button class="sector-btn" data-sector="Agro/Food">Agro/Food</button>
+      </div>
+
+      <!-- MATCH EXPLORER CARD -->
+      <div class="card">
+        <div class="match-grid" style="grid-template-columns: 310px 1fr;">
+          <!-- LEFT: CANDIDATE PROFILE & SKILL BUILDER -->
+          <div>
+            <label class="field-label" for="studentSelect">Select Candidate Profile</label>
+            <select id="studentSelect"></select>
+
+            <div style="background:var(--canvas);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:16px;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--sub);text-transform:uppercase;margin-bottom:6px;">Current Profile Skills</div>
+              <div class="chip-row" id="studentSkills"></div>
+              <div class="muted" id="studentMeta" style="margin-top:8px;font-size:12px;line-height:1.4;"></div>
+            </div>
+
+            <!-- INTERACTIVE SKILL ADDER / TESTER -->
+            <div style="background:#F6F8FC;padding:14px;border-radius:12px;border:1px dashed #C9D6ED;">
+              <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">⚡ Interactive Skill Sandbox</div>
+              <p style="font-size:11.5px;color:var(--sub);margin:0 0 8px;">Click to add/remove skills & observe instant AI match score recalculation:</p>
+              <div class="skill-tags-pool" id="sandboxSkillTags" style="max-height:160px;overflow-y:auto;"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: MATCH RESULTS -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div style="font-weight:700;font-size:14px;color:var(--navy);" id="matchCountHeading">Top Matching Nagpur Opportunities</div>
+              <div style="font-size:12px;color:var(--sub);">Sorted by Compatibility Score</div>
+            </div>
+            <div id="matchResults"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="footnote">AI Compatibility Formula = 50% Skill Match + 20% Sector Alignment + 15% Location Fit + 15% Experience Factor. Live scoring updates in real-time.</p>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    function scorePair(student, opp) {
+      const matched = opp.skills.filter((s) => student.skills.includes(s));
+      const skillPct = opp.skills.length ? matched.length / opp.skills.length : 0;
+      const sectorPct = student.sector === opp.sector ? 1 : 0.35;
+      const locPct = student.loc === opp.loc ? 1 : 0.6;
+      const expPct = Math.min(student.exp / 3, 1);
+      const total = skillPct * 0.5 + sectorPct * 0.2 + locPct * 0.15 + expPct * 0.15;
+      return { total: Math.round(total * 100), skillPct, sectorPct, locPct, expPct, matched };
+    }
+
+    let allStudents = [...STUDENTS];
+    try {
+      const stored = localStorage.getItem("appliedCandidate");
+      if (stored) {
+        const candidate = JSON.parse(stored);
+        if (!allStudents.find(s => s.id === candidate.id)) {
+          allStudents.unshift(candidate);
+        }
+      }
+    } catch(e){}
+
+    let selectedStudentId = allStudents[0].id;
+    let selectedSectorFilter = "ALL";
+    let activeStudentSkills = [...allStudents[0].skills];
+
+    function initStudentSelect() {
+      const sel = document.getElementById("studentSelect");
+      sel.innerHTML = allStudents.map((s) => `<option value="${s.id}">${s.name} (${s.branch}) — ${s.sector}</option>`).join("");
+      sel.value = selectedStudentId;
+
+      sel.addEventListener("change", () => {
+        selectedStudentId = sel.value;
+        const student = allStudents.find((s) => s.id === selectedStudentId);
+        activeStudentSkills = [...student.skills];
+        renderMatchExplorer();
+      });
+    }
+
+    function renderMatchExplorer() {
+      const student = allStudents.find((s) => s.id === selectedStudentId);
+      const studentWithDynamicSkills = { ...student, skills: activeStudentSkills };
+
+      document.getElementById("studentSkills").innerHTML = activeStudentSkills.map((sk) => `<span class="chip">${sk}</span>`).join("");
+      document.getElementById("studentMeta").innerHTML = `
+        <b>Sector:</b> ${student.sector}<br>
+        <b>Location:</b> ${student.loc} &middot; <b>College:</b> ${student.college || 'Nagpur Institute'}<br>
+        <b>Experience:</b> ${student.exp} project cycle(s)`;
+
+      // Render Sandbox skills for student's sector
+      const sectorSkills = (typeof SECTOR_SKILLS !== 'undefined' && SECTOR_SKILLS[student.sector])
+        ? SECTOR_SKILLS[student.sector]
+        : ["Python", "Machine Learning", "SQL", "React", "Cloud (AWS/GCP)", "Data Analytics"];
+
+      document.getElementById("sandboxSkillTags").innerHTML = sectorSkills.map((sk) => {
+        const isSel = activeStudentSkills.includes(sk);
+        return `<span class="skill-tag-selectable ${isSel ? 'selected' : ''}" style="font-size:11px;padding:3px 9px;" onclick="toggleSandboxSkill('${sk}')">${isSel ? '✓ ' : '+ '}${sk}</span>`;
+      }).join("");
+
+      // Filter opportunities
+      let filteredOpps = OPPORTUNITIES;
+      if (selectedSectorFilter !== "ALL") {
+        filteredOpps = OPPORTUNITIES.filter(o => o.sector === selectedSectorFilter);
+      }
+
+      const scoredOpps = filteredOpps.map((o) => ({ opp: o, ...scorePair(studentWithDynamicSkills, o) }))
+        .sort((a, b) => b.total - a.total);
+
+      document.getElementById("matchCountHeading").textContent = `Top Matching Opportunities (${scoredOpps.length} available)`;
+
+      document.getElementById("matchResults").innerHTML = scoredOpps.map(({ opp, total, skillPct, sectorPct, locPct, expPct, matched }) => {
+        const missing = opp.skills.filter(s => !matched.includes(s));
+        return `
+        <div class="match-card">
+          <div class="match-card-top">
+            <div>
+              <div class="match-role">${opp.role}</div>
+              <div class="match-org">${opp.org} &middot; <span style="color:var(--blue);">${opp.sector}</span> &middot; ${opp.seats} seats &middot; <b>${opp.stipend || '₹18,000/mo'}</b></div>
+            </div>
+            <div class="match-score" style="color:${total >= 75 ? "#12B76A" : total >= 50 ? "#F79009" : "#F04438"}">${total}%</div>
+          </div>
+          <div class="match-bars">
+            ${[["Skills (" + Math.round(skillPct*100) + "%)", skillPct], ["Sector (" + Math.round(sectorPct*100) + "%)", sectorPct], ["Location (" + Math.round(locPct*100) + "%)", locPct], ["Exp (" + Math.round(expPct*100) + "%)", expPct]].map(([lbl, val]) => `
+              <div>
+                <div class="mini-track"><div class="mini-fill" style="width:${val * 100}%; background:${val >= 0.7 ? '#12B76A' : val >= 0.4 ? '#2563EB' : '#F79009'};"></div></div>
+                <div class="mini-label">${lbl}</div>
+              </div>`).join("")}
+          </div>
+          <div class="match-matched" style="margin-top:10px;">
+            <span style="color:var(--green);font-weight:600;">✓ Matched:</span> ${matched.length ? matched.join(", ") : "<span style='color:var(--red);'>None</span>"}
+            ${missing.length ? `<br><span style="color:#B54708;font-weight:600;">⚡ Gap / Upskill needed:</span> ${missing.join(", ")}` : ''}
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function toggleSandboxSkill(sk) {
+      if (activeStudentSkills.includes(sk)) {
+        activeStudentSkills = activeStudentSkills.filter(s => s !== sk);
+      } else {
+        activeStudentSkills.push(sk);
+      }
+      renderMatchExplorer();
+    }
+
+    // Sector Filter Buttons
+    document.querySelectorAll(".sector-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sector-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSectorFilter = btn.dataset.sector;
+        renderMatchExplorer();
+      });
+    });
+
+    initStudentSelect();
+    renderMatchExplorer();
+  </script>
+  <script src="language.js"></script>
+</body>
+</html>

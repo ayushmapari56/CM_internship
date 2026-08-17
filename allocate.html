@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Allocation Engine — Nagpur Talent Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo" title="Nagpur Talent Intelligence">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 12 2a7 7 0 0 1 7 7.5C19 14.8 12 21 12 21z" stroke="white" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" fill="white"/></svg>
+      </div>
+      <nav class="nav">
+        <a href="overview.html" class="nav-btn" title="Overview Dashboard">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="match.html" class="nav-btn" title="Match Explorer">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+        <a href="allocate.html" class="nav-btn active" title="Allocation Engine">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="2"/><path d="M16 14.2a4.6 4.6 0 0 1 5 4.6V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a href="gaps.html" class="nav-btn" title="Skill Gaps">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+      <a href="landing.html" class="nav-btn logout" title="Back to Landing Portal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- TOP NAVIGATION BAR -->
+      <div class="page-top-nav">
+        <div class="page-nav-links">
+          <a href="overview.html" class="page-nav-link">📊 Overview Dashboard</a>
+          <a href="match.html" class="page-nav-link">🎯 Match Explorer</a>
+          <a href="allocate.html" class="page-nav-link active">⚙️ Allocation Engine</a>
+          <a href="gaps.html" class="page-nav-link">📈 Skill Gap Analysis</a>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="apply.html" class="page-nav-link btn-apply-header">+ Apply as Candidate</a>
+          <a href="landing.html" class="page-nav-link btn-back-landing">← Public Portal</a>
+        </div>
+      </div>
+
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">GLOBAL OPTIMIZATION &middot; LOCAL SEARCH ENGINE</div>
+          <h1>Allocation Engine</h1>
+          <p class="subtitle">Simulate multi-candidate seat allocation with real-time AI local-search swap improvements</p>
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="dot"></span> <span id="statusText">Optimization Ready</span>
+        </div>
+      </header>
+
+      <!-- SECTOR FILTER BUTTONS -->
+      <div class="sector-filter-bar" id="sectorFilterBar">
+        <span class="sector-filter-label">Sector View:</span>
+        <button class="sector-btn active" data-sector="ALL">All Sectors</button>
+        <button class="sector-btn" data-sector="IT/AI">IT & AI</button>
+        <button class="sector-btn" data-sector="Defence & Aviation">Defence & Aviation</button>
+        <button class="sector-btn" data-sector="Manufacturing">Manufacturing</button>
+        <button class="sector-btn" data-sector="EV & Auto">EV & Auto</button>
+        <button class="sector-btn" data-sector="Logistics">Logistics</button>
+        <button class="sector-btn" data-sector="Textiles">Textiles</button>
+        <button class="sector-btn" data-sector="Agro/Food">Agro/Food</button>
+      </div>
+
+      <!-- ALLOCATION ENGINE CARD -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <div class="card-title" style="margin-bottom:0">Citywide Seat Allocation Matrix</div>
+            <div class="card-sub" style="margin-bottom:0">Compare Greedy Baseline with Multi-Sweep AI Optimization</div>
+          </div>
+          <div class="segmented" id="modeToggle">
+            <button class="seg-btn" data-mode="greedy">Greedy Baseline</button>
+            <button class="seg-btn active" data-mode="optimized">AI-Optimized</button>
+          </div>
+        </div>
+
+        <div class="mini-stats" id="miniStats"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:12.5px;font-weight:700;color:var(--navy);">Role & Department Allocations</span>
+          <span style="font-size:12px;color:var(--sub);" id="allocListCount">Showing all opportunities</span>
+        </div>
+
+        <div class="alloc-list" id="allocList" style="max-height:460px;"></div>
+
+        <div class="warn-box hidden" id="unassignedWarn"></div>
+      </div>
+
+      <p class="footnote">The AI Allocation Engine uses iterative candidate-seat swaps to escape local sub-optima, raising collective compatibility across all Nagpur industry hubs.</p>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    function scorePair(student, opp) {
+      const matched = opp.skills.filter((s) => student.skills.includes(s));
+      const skillPct = opp.skills.length ? matched.length / opp.skills.length : 0;
+      const sectorPct = student.sector === opp.sector ? 1 : 0.35;
+      const locPct = student.loc === opp.loc ? 1 : 0.6;
+      const expPct = Math.min(student.exp / 3, 1);
+      const total = skillPct * 0.5 + sectorPct * 0.2 + locPct * 0.15 + expPct * 0.15;
+      return { total: Math.round(total * 100), skillPct, sectorPct, locPct, expPct, matched };
+    }
+
+    function allocate(students, opps, mode) {
+      const scoreOf = (sid, oid) =>
+        scorePair(students.find((s) => s.id === sid), opps.find((o) => o.id === oid)).total;
+      const seatsLeft = {};
+      opps.forEach((o) => (seatsLeft[o.id] = o.seats));
+      const assign = {};
+
+      const pairs = [];
+      students.forEach((s) => opps.forEach((o) => pairs.push({ sid: s.id, oid: o.id, sc: scoreOf(s.id, o.id) })));
+      pairs.sort((a, b) => b.sc - a.sc);
+      pairs.forEach((p) => {
+        if (!assign[p.sid] && seatsLeft[p.oid] > 0) {
+          assign[p.sid] = p.oid;
+          seatsLeft[p.oid] -= 1;
+        }
+      });
+
+      if (mode === "greedy") return assign;
+
+      for (let sweep = 0; sweep < 6; sweep++) {
+        let improved = false;
+        for (const s of students) {
+          const curOid = assign[s.id];
+          const curScore = curOid ? scoreOf(s.id, curOid) : 0;
+          let bestGain = 0, bestMove = null;
+
+          for (const o of opps) {
+            if (o.id === curOid) continue;
+            const newScore = scoreOf(s.id, o.id);
+            if (seatsLeft[o.id] > 0) {
+              const gain = newScore - curScore;
+              if (gain > bestGain) { bestGain = gain; bestMove = { type: "move", oid: o.id }; }
+            } else {
+              const occupantId = Object.keys(assign).find((sid) => assign[sid] === o.id && sid !== s.id);
+              if (occupantId) {
+                const occScoreOld = scoreOf(occupantId, o.id) + curScore;
+                const occScoreNew = newScore + (curOid ? scoreOf(occupantId, curOid) : 0);
+                const gain = occScoreNew - occScoreOld;
+                if (gain > bestGain) { bestGain = gain; bestMove = { type: "swap", oid: o.id, withStudent: occupantId }; }
+              }
+            }
+          }
+
+          if (bestMove) {
+            improved = true;
+            if (bestMove.type === "move") {
+              if (curOid) seatsLeft[curOid] += 1;
+              seatsLeft[bestMove.oid] -= 1;
+              assign[s.id] = bestMove.oid;
+            } else {
+              const other = bestMove.withStudent;
+              assign[s.id] = bestMove.oid;
+              assign[other] = curOid;
+            }
+          }
+        }
+        if (!improved) break;
+      }
+      return assign;
+    }
+
+    function totalScore(students, opps, assign) {
+      return Object.entries(assign).reduce((sum, [sid, oid]) => {
+        const s = students.find((x) => x.id === sid);
+        const o = opps.find((x) => x.id === oid);
+        return sum + (s && o ? scorePair(s, o).total : 0);
+      }, 0);
+    }
+
+    let allStudents = [...STUDENTS];
+    try {
+      const stored = localStorage.getItem("appliedCandidate");
+      if (stored) {
+        const candidate = JSON.parse(stored);
+        if (!allStudents.find(s => s.id === candidate.id)) {
+          allStudents.unshift(candidate);
+        }
+      }
+    } catch(e){}
+
+    let currentMode = "optimized";
+    let selectedSector = "ALL";
+
+    const greedyAssign = allocate(allStudents, OPPORTUNITIES, "greedy");
+    const optimizedAssign = allocate(allStudents, OPPORTUNITIES, "optimized");
+    const greedyTotal = totalScore(allStudents, OPPORTUNITIES, greedyAssign);
+    const optimizedTotal = totalScore(allStudents, OPPORTUNITIES, optimizedAssign);
+    const uplift = (((optimizedTotal - greedyTotal) / (greedyTotal || 1)) * 100).toFixed(1);
+
+    function currentAssign() { return currentMode === "greedy" ? greedyAssign : optimizedAssign; }
+    function currentAllocatedCount() { return Object.keys(currentAssign()).length; }
+    function currentAvgMatch() {
+      const n = currentAllocatedCount();
+      const tot = currentMode === "greedy" ? greedyTotal : optimizedTotal;
+      return n ? Math.round(tot / n) : 0;
+    }
+
+    function renderAllocation() {
+      const assign = currentAssign();
+      const total = currentMode === "greedy" ? greedyTotal : optimizedTotal;
+
+      document.getElementById("miniStats").innerHTML = `
+        <div class="mini-stat">
+          <div class="lbl">Total System Compatibility</div>
+          <div class="val" style="color:var(--blue);">${total}</div>
+          <div style="font-size:11px;color:var(--sub);margin-top:2px;">${currentMode === 'optimized' ? `+${uplift}% over baseline` : 'Baseline score'}</div>
+        </div>
+        <div class="mini-stat">
+          <div class="lbl">Candidates Placed</div>
+          <div class="val">${currentAllocatedCount()} / ${allStudents.length}</div>
+          <div style="font-size:11px;color:var(--green);margin-top:2px;">${Math.round(currentAllocatedCount()/allStudents.length*100)}% placement rate</div>
+        </div>
+        <div class="mini-stat">
+          <div class="lbl">Average Match Quality</div>
+          <div class="val" style="color:${currentAvgMatch() >= 70 ? 'var(--green)' : 'var(--amber)'};">${currentAvgMatch()}%</div>
+          <div style="font-size:11px;color:var(--sub);margin-top:2px;">Weighted compatibility</div>
+        </div>`;
+
+      let filteredOpps = OPPORTUNITIES;
+      if (selectedSector !== "ALL") {
+        filteredOpps = OPPORTUNITIES.filter(o => o.sector === selectedSector);
+      }
+
+      document.getElementById("allocListCount").textContent = `${filteredOpps.length} opportunities listed`;
+
+      document.getElementById("allocList").innerHTML = filteredOpps.map((o) => {
+        const filled = Object.entries(assign).filter(([, oid]) => oid === o.id).map(([sid]) => sid);
+        const chips = filled.map((sid) => {
+          const s = allStudents.find((x) => x.id === sid);
+          if (!s) return '';
+          const sc = scorePair(s, o).total;
+          return `<span class="alloc-chip" title="${s.branch} · Skills: ${s.skills.join(', ')}"><b>${s.name}</b> &middot; ${sc}% match</span>`;
+        }).join("") || `<span class="alloc-empty">No candidate allocated</span>`;
+
+        return `
+          <div class="alloc-row">
+            <div>
+              <span class="alloc-role">${o.role}</span>
+              <span class="alloc-meta">&middot; ${o.org} &middot; <span style="color:var(--blue);font-weight:600;">${o.sector}</span> &middot; <b>${filled.length}/${o.seats} seats filled</b></span>
+            </div>
+            <div class="alloc-chips">${chips}</div>
+          </div>`;
+      }).join("");
+
+      const unassigned = allStudents.filter((s) => !assign[s.id]);
+      const warn = document.getElementById("unassignedWarn");
+      if (unassigned.length > 0) {
+        warn.classList.remove("hidden");
+        warn.innerHTML = `
+          <strong>Notice:</strong> <b>${unassigned.length} candidate(s)</b> (${unassigned.map(u=>u.name).join(", ")}) not allocated in this batch due to seat capacity. 
+          They are automatically routed to the <a href="gaps.html" style="color:inherit;text-decoration:underline;font-weight:700;">Nagpur Upskilling & Gap Bridge Layer</a> for prioritized capacity expansion.`;
+      } else {
+        warn.classList.add("hidden");
+      }
+    }
+
+    // Toggle Mode
+    document.getElementById("modeToggle").addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      currentMode = btn.dataset.mode;
+      document.querySelectorAll("#modeToggle .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderAllocation();
+    });
+
+    // Sector Filter Buttons
+    document.querySelectorAll(".sector-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sector-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSector = btn.dataset.sector;
+        renderAllocation();
+      });
+    });
+
+    renderAllocation();
+  </script>
+  <script src="language.js"></script>
+</body>
+</html>

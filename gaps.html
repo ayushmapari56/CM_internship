@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Skill Gap Analysis — Nagpur Talent Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo" title="Nagpur Talent Intelligence">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 12 2a7 7 0 0 1 7 7.5C19 14.8 12 21 12 21z" stroke="white" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" fill="white"/></svg>
+      </div>
+      <nav class="nav">
+        <a href="overview.html" class="nav-btn" title="Overview Dashboard">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="match.html" class="nav-btn" title="Match Explorer">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+        <a href="allocate.html" class="nav-btn" title="Allocation Engine">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="2"/><path d="M16 14.2a4.6 4.6 0 0 1 5 4.6V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a href="gaps.html" class="nav-btn active" title="Skill Gaps">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+      <a href="landing.html" class="nav-btn logout" title="Back to Landing Portal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- TOP NAVIGATION BAR -->
+      <div class="page-top-nav">
+        <div class="page-nav-links">
+          <a href="overview.html" class="page-nav-link">📊 Overview Dashboard</a>
+          <a href="match.html" class="page-nav-link">🎯 Match Explorer</a>
+          <a href="allocate.html" class="page-nav-link">⚙️ Allocation Engine</a>
+          <a href="gaps.html" class="page-nav-link active">📈 Skill Gap Analysis</a>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="apply.html" class="page-nav-link btn-apply-header">+ Apply as Candidate</a>
+          <a href="landing.html" class="page-nav-link btn-back-landing">← Public Portal</a>
+        </div>
+      </div>
+
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">CITYWIDE SKILL INTELLIGENCE &middot; DEMAND VS SUPPLY</div>
+          <h1>Skill Gap Analysis</h1>
+          <p class="subtitle">Real-time industry requirements vs available student capabilities across Nagpur's industrial &amp; tech sectors</p>
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="dot"></span> <span id="statusText">Macro Analytics Active</span>
+        </div>
+      </header>
+
+      <!-- SECTOR FILTER BUTTONS -->
+      <div class="sector-filter-bar" id="sectorFilterBar">
+        <span class="sector-filter-label">Sector Filter:</span>
+        <button class="sector-btn active" data-sector="ALL">All Sectors</button>
+        <button class="sector-btn" data-sector="IT/AI">IT & AI</button>
+        <button class="sector-btn" data-sector="Defence & Aviation">Defence & Aviation</button>
+        <button class="sector-btn" data-sector="Manufacturing">Manufacturing</button>
+        <button class="sector-btn" data-sector="EV & Auto">EV & Auto</button>
+        <button class="sector-btn" data-sector="Logistics">Logistics</button>
+        <button class="sector-btn" data-sector="Textiles">Textiles</button>
+        <button class="sector-btn" data-sector="Agro/Food">Agro/Food</button>
+      </div>
+
+      <!-- MAIN CHART CARD -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div>
+            <div class="card-title" style="margin-bottom:2px;" id="chartTitle">Nagpur Skill Demand vs Supply Comparison</div>
+            <div class="card-sub" style="margin-bottom:0">Industry required seat weight vs student talent pool representation</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="chartSvg" width="100%" height="280" viewBox="0 0 760 280" preserveAspectRatio="none"></svg>
+        </div>
+
+        <!-- GAP CARDS GRID -->
+        <div style="margin-top:28px;">
+          <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;">Top Priority Upskilling & Policy Interventions</div>
+          <div class="gap-grid" id="gapGrid"></div>
+        </div>
+      </div>
+
+      <!-- CURRICULUM RECOMMENDATION CARD -->
+      <div class="card" style="margin-top:20px;">
+        <div class="card-title">Academic Curriculum Bridge Recommendations</div>
+        <div class="card-sub">Suggested module enhancements for Nagpur engineering & polytechnic institutes</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;" id="curriculumGrid"></div>
+      </div>
+
+      <p class="footnote">Data computed from aggregated Nagpur employer requests (MIHAN, MIDC, Butibori, Hingna) vs registered college student competencies.</p>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    let allStudents = [...STUDENTS];
+    try {
+      const stored = localStorage.getItem("appliedCandidate");
+      if (stored) {
+        const candidate = JSON.parse(stored);
+        if (!allStudents.find(s => s.id === candidate.id)) {
+          allStudents.unshift(candidate);
+        }
+      }
+    } catch(e){}
+
+    let activeSector = "ALL";
+
+    function computeGaps() {
+      const demand = {}, supply = {};
+      
+      let targetOpps = OPPORTUNITIES;
+      let targetStudents = allStudents;
+
+      if (activeSector !== "ALL") {
+        targetOpps = OPPORTUNITIES.filter(o => o.sector === activeSector);
+        targetStudents = allStudents.filter(s => s.sector === activeSector);
+      }
+
+      targetOpps.forEach((o) => o.skills.forEach((sk) => (demand[sk] = (demand[sk] || 0) + o.seats * 2)));
+      targetStudents.forEach((s) => s.skills.forEach((sk) => (supply[sk] = (supply[sk] || 0) + 1)));
+
+      // Ensure sector skills appear if sector filtered
+      if (activeSector !== "ALL" && SECTOR_SKILLS[activeSector]) {
+        SECTOR_SKILLS[activeSector].forEach(sk => {
+          if (demand[sk] === undefined) demand[sk] = 0;
+          if (supply[sk] === undefined) supply[sk] = 0;
+        });
+      }
+
+      const allSkills = Array.from(new Set([...Object.keys(demand), ...Object.keys(supply)]));
+      return allSkills
+        .map((sk) => {
+          const d = demand[sk] || 0;
+          const s = supply[sk] || 0;
+          const gap = d * 2 - s;
+          return { skill: sk, demand: d, supply: s, gap: gap };
+        })
+        .sort((a, b) => b.demand - a.demand);
+    }
+
+    function renderGapsChart() {
+      const data = computeGaps().slice(0, 10);
+      const svg = document.getElementById("chartSvg");
+      const w = 760, h = 280, padBottom = 70, padTop = 30, padLeft = 20;
+      const groupW = (w - padLeft - 20) / Math.max(data.length, 1);
+      const barW = groupW / 3;
+      const maxVal = Math.max(...data.map((d) => Math.max(d.demand, d.supply)), 1);
+      const scaleY = (v) => (h - padBottom - padTop) * (v / maxVal);
+
+      let bars = "";
+      data.forEach((d, i) => {
+        const gx = padLeft + i * groupW;
+        const demandH = Math.max(scaleY(d.demand), 3);
+        const supplyH = Math.max(scaleY(d.supply), 3);
+        
+        // Demand bar
+        bars += `<rect x="${gx + 6}" y="${h - padBottom - demandH}" width="${barW - 4}" height="${demandH}" fill="#2563EB" rx="4"/>`;
+        bars += `<text x="${gx + 6 + (barW-4)/2}" y="${h - padBottom - demandH - 4}" font-size="10" font-weight="600" fill="#2563EB" text-anchor="middle">${d.demand}</text>`;
+        
+        // Supply bar
+        bars += `<rect x="${gx + barW + 8}" y="${h - padBottom - supplyH}" width="${barW - 4}" height="${supplyH}" fill="#12B76A" rx="4"/>`;
+        bars += `<text x="${gx + barW + 8 + (barW-4)/2}" y="${h - padBottom - supplyH - 4}" font-size="10" font-weight="600" fill="#12B76A" text-anchor="middle">${d.supply}</text>`;
+
+        // Label
+        bars += `<text x="${gx + groupW / 2}" y="${h - padBottom + 18}" font-size="10.5" font-weight="500" fill="#475467" text-anchor="end" transform="rotate(-30 ${gx + groupW / 2} ${h - padBottom + 18})">${d.skill}</text>`;
+      });
+
+      bars += `<line x1="${padLeft}" y1="${h - padBottom}" x2="${w}" y2="${h - padBottom}" stroke="#D0D5DD" stroke-width="1.5"/>`;
+      
+      // Legend
+      bars += `<rect x="${w - 240}" y="6" width="12" height="12" fill="#2563EB" rx="3"/><text x="${w - 222}" y="16" font-size="11" font-weight="600" fill="#344054">Industry Demand</text>`;
+      bars += `<rect x="${w - 110}" y="6" width="12" height="12" fill="#12B76A" rx="3"/><text x="${w - 92}" y="16" font-size="11" font-weight="600" fill="#344054">Student Supply</text>`;
+      
+      svg.innerHTML = bars;
+
+      // Cards Grid
+      const topPriorities = data.filter(d => d.demand > 0).slice(0, 8);
+      document.getElementById("gapGrid").innerHTML = topPriorities.map((g) => {
+        const isDeficit = g.demand > g.supply;
+        return `
+        <div class="gap-card" style="border-left: 3px solid ${isDeficit ? '#F79009' : '#12B76A'};">
+          <div>
+            <div class="name">${g.skill}</div>
+            <div class="meta">Demand: <b>${g.demand}</b> &middot; Supply: <b>${g.supply}</b></div>
+          </div>
+          <span class="tag" style="background:${isDeficit ? 'var(--amber-soft)' : 'var(--green-soft)'}; color:${isDeficit ? 'var(--amber)' : 'var(--green)'};">
+            ${isDeficit ? '⚠️ Deficit Gap' : '✓ Balanced'}
+          </span>
+        </div>`;
+      }).join("");
+
+      renderCurriculum();
+    }
+
+    function renderCurriculum() {
+      const recommendations = [
+        {
+          sector: "Defence & Aviation / MIHAN",
+          title: "Aerospace Composites & Drone Tech Lab",
+          detail: "Add hands-on avionics certification with Boeing MRO & Drone research testing modules.",
+          tag: "VNIT & GCOE Priority"
+        },
+        {
+          sector: "IT & Artificial Intelligence",
+          title: "GenAI & Cloud Architecture Micro-Degree",
+          detail: "Integrate LLM fine-tuning, AWS/GCP DevOps pipeline deployment into 6th semester curricula.",
+          tag: "IIIT & RCOEM Priority"
+        },
+        {
+          sector: "EV & Smart Mobility",
+          title: "Battery Management Systems (BMS) Bootcamp",
+          detail: "High industry demand in Hingna MIDC EV clusters for powertrain controllers and MATLAB modeling.",
+          tag: "ECE & EEE Priority"
+        },
+        {
+          sector: "Manufacturing 4.0",
+          title: "Industrial IoT & SCADA Automation",
+          detail: "Train polytechnic diploma holders in PLC programming to fill Nagpur precision fabrication deficits.",
+          tag: "Polytechnic Priority"
+        }
+      ];
+
+      document.getElementById("curriculumGrid").innerHTML = recommendations.map(r => `
+        <div style="background:var(--canvas);border:1px solid var(--border);border-radius:12px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+            <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;">${r.sector}</div>
+            <span style="font-size:10px;background:var(--blue-soft);color:var(--blue);padding:2px 7px;border-radius:999px;font-weight:600;">${r.tag}</span>
+          </div>
+          <div style="font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:4px;">${r.title}</div>
+          <div style="font-size:12px;color:var(--sub);line-height:1.4;">${r.detail}</div>
+        </div>
+      `).join("");
+    }
+
+    // Filter Buttons
+    document.querySelectorAll(".sector-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sector-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeSector = btn.dataset.sector;
+        document.getElementById("chartTitle").textContent = activeSector === "ALL" 
+          ? "Nagpur Skill Demand vs Supply Comparison" 
+          : `${activeSector} — Skill Demand vs Supply Comparison`;
+        renderGapsChart();
+      });
+    });
+
+    renderGapsChart();
+  </script>
+  <script src="language.js"></script>
+</body>
+</html>

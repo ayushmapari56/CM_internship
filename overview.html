@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Overview Dashboard — Nagpur Talent Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+    <!-- Legacy sidebar retained in markup for compatibility; hidden by the shared dashboard shell. -->
+    <aside class="sidebar">
+      <div class="logo" title="Nagpur Talent Intelligence">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 12 2a7 7 0 0 1 7 7.5C19 14.8 12 21 12 21z" stroke="white" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" fill="white"/></svg>
+      </div>
+      <nav class="nav">
+        <a href="overview.html" class="nav-btn active" title="Overview Dashboard">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="match.html" class="nav-btn" title="Match Explorer">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+        <a href="allocate.html" class="nav-btn" title="Allocation Engine">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="2"/><path d="M16 14.2a4.6 4.6 0 0 1 5 4.6V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a href="gaps.html" class="nav-btn" title="Skill Gaps">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+      <a href="landing.html" class="nav-btn logout" title="Back to Landing Portal">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- TOP NAVIGATION BAR -->
+      <div class="page-top-nav">
+        <div class="page-nav-links">
+          <a href="overview.html" class="page-nav-link active">Overview</a>
+          <a href="match.html" class="page-nav-link">Matching</a>
+          <a href="allocate.html" class="page-nav-link">Allocation</a>
+          <a href="gaps.html" class="page-nav-link">Skill intelligence</a>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="apply.html" class="page-nav-link btn-apply-header">+ Apply as Candidate</a>
+          <a href="landing.html" class="page-nav-link btn-back-landing">← Public Portal</a>
+        </div>
+      </div>
+
+      <header class="page-header">
+        <div>
+          <div class="eyebrow">MANTHAN4YUWA &middot; OPEN INNOVATION &middot; VIKSIT NAGPUR</div>
+          <h1>Overview Dashboard</h1>
+          <p class="subtitle">Citywide statistics, allocation quality uplift &amp; top skill gap indicators</p>
+        </div>
+        <div class="status-pill" id="statusPill">
+          <span class="dot"></span> <span id="statusText">Live Demo Data</span>
+        </div>
+      </header>
+
+      <!-- STAT ROW -->
+      <section class="stat-row" id="statRow"></section>
+
+      <!-- CITY INTELLIGENCE BOARD -->
+      <section class="city-intelligence" aria-label="Nagpur talent intelligence overview">
+        <article class="city-side-card">
+          <div class="city-card-heading"><span class="city-card-icon">⌖</span> Location overview</div>
+          <div class="location-list">
+            <div><span>Registered talent</span><strong id="mapTalentCount">—</strong></div>
+            <div><span>Open opportunities</span><strong id="mapOpportunityCount">—</strong></div>
+            <div><span>Primary hub</span><strong>Nagpur</strong></div>
+          </div>
+          <div class="city-total"><span>Placement readiness</span><strong id="mapReadiness">—</strong></div>
+        </article>
+
+        <article class="nagpur-map-card">
+          <div class="map-card-topline">
+            <div>
+              <p class="map-kicker">City talent map</p>
+              <h2>Nagpur opportunity network</h2>
+            </div>
+            <span class="map-live"><i></i> Live sample</span>
+          </div>
+          <div class="map-visual" role="img" aria-label="Stylised map of Nagpur highlighting MIHAN, Hingna and IT Park opportunity clusters">
+            <svg viewBox="0 0 640 335" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="map-boundary" d="M137 101L196 62L287 68L346 44L425 82L495 77L551 133L523 182L555 226L495 277L411 262L355 294L280 277L222 302L160 263L92 216L111 161L81 126L137 101Z"/>
+              <path class="map-road major" d="M129 203C195 174 230 176 289 190C345 204 383 176 442 154C480 140 505 133 531 136"/>
+              <path class="map-road major" d="M202 83C228 128 272 149 289 190C302 221 307 248 350 286"/>
+              <path class="map-road" d="M119 153C170 146 211 159 248 133C287 105 313 82 356 72"/>
+              <path class="map-road" d="M160 263C207 239 229 227 257 228C308 228 358 250 411 262"/>
+              <path class="map-road" d="M346 44C353 98 383 124 442 154C461 165 479 191 495 221"/>
+              <g class="map-cluster main"><circle cx="303" cy="181" r="15"/><circle cx="303" cy="181" r="5"/><text x="324" y="177">Central Nagpur</text><text x="324" y="194">14 candidates</text></g>
+              <g class="map-cluster"><circle cx="452" cy="147" r="12"/><circle cx="452" cy="147" r="4"/><text x="471" y="143">MIHAN</text><text x="471" y="159">Aviation & logistics</text></g>
+              <g class="map-cluster"><circle cx="233" cy="225" r="12"/><circle cx="233" cy="225" r="4"/><text x="106" y="221">Hingna</text><text x="106" y="237">Manufacturing & EV</text></g>
+              <g class="map-cluster"><circle cx="372" cy="102" r="12"/><circle cx="372" cy="102" r="4"/><text x="390" y="98">IT Park</text><text x="390" y="114">AI & data</text></g>
+            </svg>
+          </div>
+          <div class="map-legend"><span><i class="legend-dot active"></i> Talent concentration</span><span><i class="legend-dot"></i> Industry cluster</span><span>4 active zones</span></div>
+        </article>
+
+        <article class="city-side-card talent-priorities">
+          <div class="city-card-heading"><span class="city-card-icon">↗</span> Priority signals</div>
+          <div class="priority-item"><span>AI &amp; data roles</span><b>High demand</b></div>
+          <div class="priority-item"><span>Manufacturing</span><b>Growing</b></div>
+          <div class="priority-item"><span>Logistics</span><b>Capacity gap</b></div>
+          <a href="gaps.html" class="priority-link">View skill gaps <span>→</span></a>
+        </article>
+      </section>
+
+      <!-- CTA ROW -->
+      <section class="cta-row">
+        <a href="match.html" class="cta cta-primary">
+          <span>Go to Match Explorer</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="allocate.html" class="cta cta-secondary">
+          <span>Run Allocation Engine</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </section>
+
+      <!-- OVERVIEW CONTENT -->
+      <section class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Allocation Quality Uplift</div>
+            <div class="card-sub">AI-optimized matching vs Greedy allocation baseline</div>
+            <div class="gauge-row">
+              <svg width="140" height="140" viewBox="0 0 140 140" id="gaugeSvg">
+                <circle cx="70" cy="70" r="54" stroke="#E6E9F0" stroke-width="12" fill="none"/>
+                <circle cx="70" cy="70" r="54" stroke="#2563EB" stroke-width="12" fill="none" stroke-linecap="round"
+                  id="gaugeArc" transform="rotate(-90 70 70)"/>
+                <text x="70" y="66" text-anchor="middle" font-size="24" font-weight="700" fill="#101828" id="gaugePct">0%</text>
+                <text x="70" y="86" text-anchor="middle" font-size="10" fill="#667085">avg match</text>
+              </svg>
+              <div class="gauge-rows" id="gaugeRows"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Top Citywide Skill Gaps</div>
+            <div class="card-sub">Industry demand outpacing available student talent in Nagpur</div>
+            <div id="gapBars"></div>
+            <div style="margin-top:14px;text-align:right;">
+              <a href="gaps.html" style="font-size:12.5px;color:var(--blue);font-weight:600;text-decoration:none;">View Full Demand vs Supply Breakdown →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTOR BREAKDOWN CARD -->
+        <div class="card" style="margin-top:18px;">
+          <div class="card-title">Nagpur Sectoral Talent Distribution</div>
+          <div class="card-sub">Sector-specific candidate supply vs opportunity availability</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;" id="sectorBreakdownGrid"></div>
+        </div>
+      </section>
+
+      <p class="footnote">Demo dataset is synthetic, modeled on real Nagpur sectors (MIHAN, IT/AI, Manufacturing, Logistics, EV, Textiles, Agro). No government or candidate data used.</p>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    function scorePair(student, opp) {
+      const matched = opp.skills.filter((s) => student.skills.includes(s));
+      const skillPct = matched.length / opp.skills.length;
+      const sectorPct = student.sector === opp.sector ? 1 : 0.35;
+      const locPct = student.loc === opp.loc ? 1 : 0.6;
+      const expPct = Math.min(student.exp / 3, 1);
+      const total = skillPct * 0.5 + sectorPct * 0.2 + locPct * 0.15 + expPct * 0.15;
+      return { total: Math.round(total * 100), skillPct, sectorPct, locPct, expPct, matched };
+    }
+
+    function allocate(students, opps, mode) {
+      const scoreOf = (sid, oid) =>
+        scorePair(students.find((s) => s.id === sid), opps.find((o) => o.id === oid)).total;
+      const seatsLeft = {};
+      opps.forEach((o) => (seatsLeft[o.id] = o.seats));
+      const assign = {};
+
+      const pairs = [];
+      students.forEach((s) => opps.forEach((o) => pairs.push({ sid: s.id, oid: o.id, sc: scoreOf(s.id, o.id) })));
+      pairs.sort((a, b) => b.sc - a.sc);
+      pairs.forEach((p) => {
+        if (!assign[p.sid] && seatsLeft[p.oid] > 0) {
+          assign[p.sid] = p.oid;
+          seatsLeft[p.oid] -= 1;
+        }
+      });
+
+      if (mode === "greedy") return assign;
+
+      for (let sweep = 0; sweep < 6; sweep++) {
+        let improved = false;
+        for (const s of students) {
+          const curOid = assign[s.id];
+          const curScore = curOid ? scoreOf(s.id, curOid) : 0;
+          let bestGain = 0, bestMove = null;
+
+          for (const o of opps) {
+            if (o.id === curOid) continue;
+            const newScore = scoreOf(s.id, o.id);
+            if (seatsLeft[o.id] > 0) {
+              const gain = newScore - curScore;
+              if (gain > bestGain) { bestGain = gain; bestMove = { type: "move", oid: o.id }; }
+            } else {
+              const occupantId = Object.keys(assign).find((sid) => assign[sid] === o.id && sid !== s.id);
+              if (occupantId) {
+                const occScoreOld = scoreOf(occupantId, o.id) + curScore;
+                const occScoreNew = newScore + (curOid ? scoreOf(occupantId, curOid) : 0);
+                const gain = occScoreNew - occScoreOld;
+                if (gain > bestGain) { bestGain = gain; bestMove = { type: "swap", oid: o.id, withStudent: occupantId }; }
+              }
+            }
+          }
+
+          if (bestMove) {
+            improved = true;
+            if (bestMove.type === "move") {
+              if (curOid) seatsLeft[curOid] += 1;
+              seatsLeft[bestMove.oid] -= 1;
+              assign[s.id] = bestMove.oid;
+            } else {
+              const other = bestMove.withStudent;
+              assign[s.id] = bestMove.oid;
+              assign[other] = curOid;
+            }
+          }
+        }
+        if (!improved) break;
+      }
+      return assign;
+    }
+
+    function totalScore(students, opps, assign) {
+      return Object.entries(assign).reduce((sum, [sid, oid]) => {
+        const s = students.find((x) => x.id === sid);
+        const o = opps.find((x) => x.id === oid);
+        return sum + (s && o ? scorePair(s, o).total : 0);
+      }, 0);
+    }
+
+    // Merge applied candidate if available
+    let allStudents = [...STUDENTS];
+    try {
+      const stored = localStorage.getItem("appliedCandidate");
+      if (stored) {
+        const candidate = JSON.parse(stored);
+        if (!allStudents.find(s => s.id === candidate.id)) {
+          allStudents.unshift(candidate);
+        }
+      }
+    } catch(e){}
+
+    const greedyAssign = allocate(allStudents, OPPORTUNITIES, "greedy");
+    const optimizedAssign = allocate(allStudents, OPPORTUNITIES, "optimized");
+    const greedyTotal = totalScore(allStudents, OPPORTUNITIES, greedyAssign);
+    const optimizedTotal = totalScore(allStudents, OPPORTUNITIES, optimizedAssign);
+    const uplift = (((optimizedTotal - greedyTotal) / (greedyTotal || 1)) * 100).toFixed(1);
+    const totalSeats = OPPORTUNITIES.reduce((s, o) => s + o.seats, 0);
+
+    const skillStats = (() => {
+      const demand = {}, supply = {};
+      OPPORTUNITIES.forEach((o) => o.skills.forEach((sk) => (demand[sk] = (demand[sk] || 0) + o.seats)));
+      allStudents.forEach((s) => s.skills.forEach((sk) => (supply[sk] = (supply[sk] || 0) + 1)));
+      const allSkills = Array.from(new Set([...Object.keys(demand), ...Object.keys(supply)]));
+      return allSkills
+        .map((sk) => ({ skill: sk, demand: demand[sk] || 0, supply: supply[sk] || 0, gap: (demand[sk] || 0) * 3 - (supply[sk] || 0) }))
+        .sort((a, b) => b.gap - a.gap);
+    })();
+    const topGaps = skillStats.filter((s) => s.gap > 0).slice(0, 6);
+    const maxGap = Math.max(...topGaps.map((g) => g.gap), 1);
+
+    function currentAvgMatch() {
+      const n = Object.keys(optimizedAssign).length;
+      return n ? Math.round(optimizedTotal / n) : 0;
+    }
+
+    const ICONS = {
+      users: '<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="2"/><path d="M16 14.2a4.6 4.6 0 0 1 5 4.6V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      target: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>',
+      bars: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      alert: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A1.8 1.8 0 0 0 4.2 20h15.6a1.8 1.8 0 0 0 1.6-2.5L13.7 3.9a1.8 1.8 0 0 0-3.4 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    };
+
+    function renderStats() {
+      document.getElementById("statRow").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-icon tint-blue">${ICONS.users}</div>
+          <div class="stat-value">${allStudents.length}</div>
+          <div class="stat-label">Students profiled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon tint-green">${ICONS.target}</div>
+          <div class="stat-value">${totalSeats}</div>
+          <div class="stat-label">Opportunity seats</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon tint-amber">${ICONS.bars}</div>
+          <div class="stat-value">${currentAvgMatch()}%</div>
+          <div class="stat-label">Avg match quality</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon tint-red">${ICONS.alert}</div>
+          <div class="stat-value">+${uplift}%</div>
+          <div class="stat-label">Optimization uplift vs greedy</div>
+        </div>`;
+      document.getElementById("mapTalentCount").textContent = allStudents.length;
+      document.getElementById("mapOpportunityCount").textContent = totalSeats;
+      document.getElementById("mapReadiness").textContent = currentAvgMatch() + "%";
+    }
+
+    function renderOverview() {
+      const avg = currentAvgMatch();
+      const c = 2 * Math.PI * 54;
+      const offset = c - (avg / 100) * c;
+      document.getElementById("gaugeArc").setAttribute("stroke-dasharray", c);
+      document.getElementById("gaugeArc").setAttribute("stroke-dashoffset", offset);
+      document.getElementById("gaugeArc").setAttribute("stroke", avg >= 70 ? "#12B76A" : "#F79009");
+      document.getElementById("gaugePct").textContent = avg + "%";
+
+      document.getElementById("gaugeRows").innerHTML = `
+        <div class="grow"><span class="label">Greedy baseline</span><span class="value">${greedyTotal}</span></div>
+        <div class="grow"><span class="label">Optimized total</span><span class="value accent">${optimizedTotal} (+${uplift}%)</span></div>
+        <div class="grow"><span class="label">Allocated candidates</span><span class="value">${Object.keys(optimizedAssign).length} / ${allStudents.length}</span></div>
+        <div class="grow"><span class="label">Available seats filled</span><span class="value">${totalSeats} / ${totalSeats} (100%)</span></div>`;
+
+      document.getElementById("gapBars").innerHTML = topGaps.slice(0, 5).map((g, i) => `
+        <div class="gap-bar-item">
+          <div class="gap-bar-top">
+            <span><span class="rank">#${i + 1}</span> ${g.skill}</span>
+            <span class="meta">demand ${g.demand} &middot; supply ${g.supply}</span>
+          </div>
+          <div class="gap-track"><div class="gap-fill" style="width:${(g.gap / maxGap) * 100}%"></div></div>
+        </div>`).join("");
+
+      // Sector breakdown
+      const sectors = Object.keys(SECTOR_SKILLS);
+      document.getElementById("sectorBreakdownGrid").innerHTML = sectors.map(sec => {
+        const sCount = allStudents.filter(s => s.sector === sec).length;
+        const oCount = OPPORTUNITIES.filter(o => o.sector === sec).reduce((sum, o) => sum + o.seats, 0);
+        return `
+          <div style="background:var(--canvas);padding:12px;border-radius:10px;border:1px solid var(--border);">
+            <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;">${sec}</div>
+            <div style="font-size:11.5px;color:var(--sub);">Supply: <b style="color:var(--ink);">${sCount}</b></div>
+            <div style="font-size:11.5px;color:var(--sub);">Demand: <b style="color:var(--blue);">${oCount} seats</b></div>
+          </div>`;
+      }).join("");
+    }
+
+    renderStats();
+    renderOverview();
+  </script>
+  <script src="language.js"></script>
+</body>
+</html>
